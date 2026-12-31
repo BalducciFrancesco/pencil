@@ -1,6 +1,6 @@
 {
   "name": "pencil",
-  "description": "Click-to-comment for websites built with Claude Code.",
+  "description": "Visual TODOs for vibe-coded websites",
   "owner": { "name": "Francesco Balducci" },
   "plugins": [
     {
