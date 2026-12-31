@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/icon.svg" width="120" alt="A pencil with sparkles"></p>
-<h1 align="center">Pencil</h1>
-<p align="center"><em>Architects still use a pencil to think.</em></p>
+<h1 align="center">pencil</h1>
+<p align="center"><em>architects still use a pencil to think</em></p>
 
 <p align="center"><img src="docs/demo.gif" width="800" alt="Two comments on a todo page, then /pencil:do adds tabs and a progress bar"></p>
 
@@ -23,10 +23,11 @@ In Claude Code, with Node.js 18 or later:
 
 Everything lives in the `.pencil/` folder, including the `todo.md`. Your codebase will never mention the pencil, so it can't end up in the published site. 
 
-- `/pencil:install` opens your local site with the pencil in the bottom right corner.
-- `/pencil:todo` adds a comment from the chat.
-- `/pencil:do` applies the comments, the most important first, and asks you about the unclear ones.
+- `/pencil:install` opens your site with the pencil in the bottom right corner
+- `/pencil:todo` adds a comment via chat, if you aren’t a fan of GUIs
+- `/pencil:do` applies the existing TODOs, except for the unclear ones
 
 ## Uninstall
 
-Just delete the `.pencil/` folder. That’s it.
+1. delete the `.pencil/` folder
+2. `/plugin uninstall pencil@pencil`
