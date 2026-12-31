@@ -10,12 +10,11 @@ Add this to the list, without making the change: $ARGUMENTS
 
 1. If `.pencil/pencil.mjs` doesn't exist, follow only steps 1 and 2 of the `install` skill of this plugin.
 2. Take the priority from the user's words. If they give none, choose it: `high` if something is broken or blocks a visitor, `low` if it is a detail, `medium` otherwise.
-3. Add one todo for each separate change, in the user's own words. The second argument says where, if they said it:
+3. Add one todo for each separate change, using the user's own words. For example:
    ```bash
    node .pencil/pencil.mjs add medium '/pricing' <<'EOF'
    center the plan names
    EOF
    ```
-4. Answer in one line with the ID, the todo and the priority.
-
-To change the priority of a todo, keep its status and pass the new priority: `node .pencil/pencil.mjs set 3 TODO high </dev/null`.
+   The second argument specifies where, assuming they mentioned it.
+4. Answer with one line per TODO showing the ID, the todo and the priority.
