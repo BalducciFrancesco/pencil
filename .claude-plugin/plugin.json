@@ -1,0 +1,7 @@
+{
+  "name": "pencil",
+  "description": "Click any element of your local website, write what should change, and let Claude apply all the comments in one batch.",
+  "version": "0.3.0",
+  "author": { "name": "Francesco Balducci" },
+  "license": "MIT"
+}

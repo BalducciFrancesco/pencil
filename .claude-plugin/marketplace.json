@@ -1,0 +1,12 @@
+{
+  "name": "pencil",
+  "description": "Click-to-comment for websites built with Claude Code.",
+  "owner": { "name": "Francesco Balducci" },
+  "plugins": [
+    {
+      "name": "pencil",
+      "source": "./",
+      "description": "Click any element of your local website, write what should change, and let Claude apply all the comments in one batch."
+    }
+  ]
+}
