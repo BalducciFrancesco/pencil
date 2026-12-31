@@ -1,7 +1,7 @@
 // The pencil button: click it, click any element, write a comment. It is saved in .pencil/todo.md.
 (() => {
   document.currentScript.remove();
-  const ICON = '<svg width="44" height="44" viewBox="3 2 26.5 26.5"><path fill="#fff" transform="translate(4.5 5) scale(1.12)" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/><path fill="#ffd43b" d="M9.5 4.0Q9.5 9.5 15.0 9.5Q9.5 9.5 9.5 15.0Q9.5 9.5 4.0 9.5Q9.5 9.5 9.5 4.0zM24.5 20Q24.5 24 28.5 24Q24.5 24 24.5 28Q24.5 24 20.5 24Q24.5 24 24.5 20zM17 2.5Q17 5 19.5 5Q17 5 17 7.5Q17 5 14.5 5Q17 5 17 2.5z"/></svg>';
+  const ICON = '<svg width="60" height="60" viewBox="0 0 60 60"><path fill="#6b4300" transform="translate(15.79 15.79) scale(1.577)" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/><path fill="#fff" d="M21.6 12.05Q23.32 19.88 31.15 21.6Q23.32 23.32 21.6 31.15Q19.88 23.32 12.05 21.6Q19.88 19.88 21.6 12.05zM35.71 7.9Q36.53 11.65 40.28 12.47Q36.53 13.29 35.71 17.04Q34.89 13.29 31.14 12.47Q34.89 11.65 35.71 7.9zM12.47 31.14Q13.29 34.89 17.04 35.71Q13.29 36.53 12.47 40.28Q11.65 36.53 7.9 35.71Q11.65 34.89 12.47 31.14z"/></svg>';
   // A shadow root keeps the site's styles out of the pencil, and the pencil's out of the site.
   const host = document.createElement("div");
   host.id = "pencil-root";
@@ -10,8 +10,8 @@
     :host { all: initial }
     * { box-sizing: border-box; font: 14px system-ui, sans-serif }
     #pencil, #box, #toast, #cover, #frame { position: fixed; z-index: 2147483647 }
-    #pencil { right: 20px; bottom: 20px; width: 60px; height: 60px; padding: 0; display: grid; place-items: center; border: 2px solid #fff;
-              border-radius: 50%; background: #1b1b1f; box-shadow: 0 4px 16px #0006; cursor: pointer; transition: transform .15s }
+    #pencil { right: 20px; bottom: 20px; width: 60px; height: 60px; padding: 0; display: grid; place-items: center; border: 0;
+              border-radius: 50%; background: #ffc933; box-shadow: 0 4px 16px #0006; cursor: pointer; transition: transform .15s }
     #pencil:hover { transform: scale(1.1) }
     #cover { inset: 0; cursor: crosshair }
     #frame { border: 2px solid #e5484d; border-radius: 4px; pointer-events: none }

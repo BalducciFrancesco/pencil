@@ -8,7 +8,7 @@ For us humans it's easier to point at what we want to change, stack it in a list
 
 This came from a need of mine. It works like designing a website for someone else: you show it, they tell you what to change, and after many rounds it's done. The difference is that now it's between you and yourself, with the things you can't put into words until you see them.
 
-<p align="center"><img src="docs/demo.gif" width="800" alt="Two comments on a todo page, then /pencil:do adds tabs and a dog"></p>
+<p align="center"><img src="docs/demo.gif" width="800" alt="Two comments on a todo page, then /pencil:do adds tabs and a progress bar"></p>
 
 ## Install
 
