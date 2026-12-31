@@ -1,8 +1,7 @@
-<p align="center"><img src="docs/icon.svg" width="120" alt="A pencil with sparkles"></p>
-<h1 align="center">pencil</h1>
+<h1 align="center"><img src=".claude-plugin/icon.png" width="120" alt="A pencil with sparkles"><br>pencil</h1>
 <p align="center"><em>architects still use a pencil to think</em></p>
 
-<p align="center"><img src="docs/demo.gif" width="800" alt="Two comments on a todo page, then /pencil:do adds tabs and a progress bar"></p>
+<p align="center"><img src="demo.gif" width="800" alt="Two comments on a todo page, then /pencil:do adds tabs and a progress bar"></p>
 
 **Vibe-coded websites all look the same** because we expect the bot to infer the style we want via mind-reading. It's not our fault, we first need to see it.
 
