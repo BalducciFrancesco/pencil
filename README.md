@@ -22,7 +22,7 @@ In Claude Code, with Node.js 18 or later:
 
 Everything lives in the `.pencil/` folder, including the `todo.md`. Your codebase will never mention the pencil, so it can't end up in the published site. 
 
-- `/pencil:install` opens your site with the pencil in the bottom right corner
+- `/pencil:open` opens your site with the pencil in the bottom right corner
 - `/pencil:todo` adds a comment via chat, if you aren’t a fan of GUIs
 - `/pencil:do` applies the existing TODOs, except for the unclear ones
 

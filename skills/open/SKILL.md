@@ -1,9 +1,9 @@
 ---
-name: install
-description: Installs or starts the pencil on a local website, a button in the bottom right corner to click any element and leave a comment as a todo. Use when the user asks to install, add, start, update or remove the pencil.
+name: open
+description: Opens the pencil on a local website, a button in the bottom right corner to click any element and leave a comment as a todo. Use when the user asks to open, install, add, start, update or remove the pencil.
 ---
 
-# Install the pencil
+# Open the pencil
 
 Everything lives in `.pencil/`, in the project root. **Never edit any other file of the project**: no script tags, dependencies, config or `.gitignore`. The pencil shows the site through a second local address and adds the button only there, so it can't end up in the published site.
 

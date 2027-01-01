@@ -8,7 +8,7 @@ argument-hint: "[high|medium|low] what should change"
 
 Add this to the list, without making the change: $ARGUMENTS
 
-1. If `.pencil/pencil.mjs` doesn't exist, follow only steps 1 and 2 of the `install` skill of this plugin.
+1. If `.pencil/pencil.mjs` doesn't exist, follow only steps 1 and 2 of the `open` skill of this plugin.
 2. Take the priority from the user's words. If they give none, choose it: `high` if something is broken or blocks a visitor, `low` if it is a detail, `medium` otherwise.
 3. Add one todo for each separate change, using the user's own words. For example:
    ```bash
