@@ -8,11 +8,11 @@ argument-hint: "[high|medium|low] what should change"
 
 Add this to the list, without making the change: $ARGUMENTS
 
-1. If `.pencil/pencil.mjs` doesn't exist, follow only the **Install** section of the `open` skill of this plugin.
+1. If `.pencil/todo.mjs` doesn't exist, follow only the **Install** section of the `open` skill of this plugin.
 2. Take the priority from the user's words. If they give none, choose it: `high` if something is broken or blocks a visitor, `low` if it is a detail, `medium` otherwise.
 3. Add one todo for each separate change, using the user's own words. For example:
    ```bash
-   node .pencil/pencil.mjs add medium '/pricing' <<'EOF'
+   node .pencil/todo.mjs add medium '/pricing' <<'EOF'
    center the plan names
    EOF
    ```
