@@ -12,9 +12,9 @@ Add this to the list, without making the change: $ARGUMENTS
 2. Take the priority from the user's words. If they give none, choose it: `high` if something is broken or blocks a visitor, `low` if it is a detail, `medium` otherwise.
 3. Add one todo for each separate change, using the user's own words. For example:
    ```bash
-   node .pencil/todo.mjs add medium '/pricing' <<'EOF'
+   node .pencil/todo.mjs add medium 'Page: /pricing' <<'EOF'
    center the plan names
    EOF
    ```
    The second argument specifies where, assuming they mentioned it.
-4. Answer with one line per TODO showing the ID, the todo and the priority.
+4. Answer with one line per todo, for example: `Added TODO #3 "center the plan names" (medium priority)`.

@@ -20,12 +20,14 @@ If `.pencil/proxy.mjs` doesn't exist, or the user asked to update the pencil, st
 
 ## Run
 
-1. Make sure that the site’s development web server is running, and find its port. For plain HTML files, use `python3 -m http.server 8000 --bind 127.0.0.1`.
-2. If there is a backend, make sure that it’s running too. If that one can't start, just serve the pages, which is enough to comment on the design.
-3. Start the pencil server in the background: `node .pencil/proxy.mjs <site port> [pencil port]`. By default the pencil uses 4400: if that is taken, try another port at the end.
+1. Make sure that the site’s development web server is running, and find its port. Plain HTML files don't need one: the pencil serves their folder itself.
+2. If there is a backend that isn't running, try the start command documented in the project, once. If it fails, don't investigate or repair it: serve only the pages, which is enough to comment on the design, and report the error.
+3. Start the pencil server in the background: `node .pencil/proxy.mjs <site port or folder> [pencil port]`, for example `3000` or `./frontend`. By default the pencil uses 4400: if that is taken, try another port at the end.
+
+   The servers need to listen on a local port, and Claude Code's sandbox can block that with `EPERM`. If so, rerun them outside the sandbox, or tell the user that they can set `sandbox.network.allowLocalBinding: true` in their settings.
 4. Tell the user, in a few lines:
    - to open the pencil's address instead of the usual one
-   - to click the pencil, click an element, write the comment and save
+   - to click the pencil, click an element, write the comment and press Enter
    - that `/pencil:do` makes Claude work on all the comments
-   - what doesn't work, if only the pages are served, and what is missing to start the rest
+   - what doesn't work, if only the pages are served, and the error from the backend
    - the commands from steps 1-3, to start everything next time

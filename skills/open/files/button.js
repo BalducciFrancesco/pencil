@@ -10,7 +10,7 @@
     #pencil, #box, #toast, #cover, #frame { position: fixed; z-index: 2147483647 }
 
     #pencil {
-      right: 20px; bottom: 20px; width: 60px; height: 60px; padding: 0;
+      right: 40px; bottom: 40px; width: 60px; height: 60px; padding: 0;
       display: grid; place-items: center;
       border: 0; border-radius: 50%; background: #ffc933; box-shadow: 0 4px 16px #0006;
       cursor: pointer; transition: transform .15s;
@@ -37,7 +37,7 @@
     #error:empty { display: none }
 
     #toast {
-      left: 50%; bottom: 24px; transform: translateX(-50%);
+      left: 50%; top: 24px; transform: translateX(-50%);
       padding: 8px 14px; border-radius: 8px; background: #222; color: #fff;
     }
   `;
@@ -132,18 +132,24 @@
 
     saveButton.onclick = async () => {
       if (!textarea.value.trim()) return textarea.focus();
+      saveButton.disabled = true; // so that pressing Enter twice doesn't save it twice
       try {
         const id = await saveComment(textarea.value, box.querySelector("select").value, where);
         box.remove();
-        showToast(`Saved as todo ${id}`);
+        showToast(`Saved as TODO #${id}`);
       } catch (error) {
         box.querySelector("#error").textContent = `Not saved: ${error.message}`;
+        saveButton.disabled = false;
       }
     };
 
     box.onkeydown = (event) => {
       if (event.key === "Escape") box.remove();
-      if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) saveButton.click();
+      // Enter saves, Shift+Enter starts a new line. While composing (e.g. Japanese), Enter only confirms the word.
+      if (event.key === "Enter" && event.target === textarea && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        saveButton.click();
+      }
     };
 
     textarea.focus();
@@ -168,7 +174,7 @@
   }
 
   // Page, CSS path from the nearest id, and text, so that the element can be found in the code.
-  // For example: /pricing #plans > div > h2 "Choose a plan"
+  // For example: Page: /pricing · Element: #plans > div > h2 "Choose a plan"
   function describeElement(element) {
     const path = [];
     let current = element;
@@ -183,7 +189,7 @@
 
     const fullText = element.ariaLabel || element.innerText || element.value || element.placeholder || element.alt || "";
     const text = fullText.trim().split("\n")[0].slice(0, 50);
-    return `${location.pathname} ${path.join(" > ") || "page"}${text ? ` "${text}"` : ""}`;
+    return `Page: ${location.pathname} · Element: ${path.join(" > ") || "whole page"}${text ? ` "${text}"` : ""}`;
   }
 
   function elementUnderMouse(event) {

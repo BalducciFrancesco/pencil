@@ -83,11 +83,11 @@ function runCommand([command, ...args]) {
   if (command === "add") {
     const [priority, where] = args;
     const id = addTodo(readStdin(), priority, where);
-    console.log(`Added todo ${id}`);
+    console.log(`Added TODO #${id}`);
   } else if (command === "set") {
     const [id, status, priority] = args;
     updateTodo(id, status, priority, readStdin());
-    console.log(`Todo ${id}: ${status}`);
+    console.log(`TODO #${id}: ${status}`);
   } else {
     throw new Error("usage: todo.mjs add <priority> [where] | set <id> <status> [priority]");
   }

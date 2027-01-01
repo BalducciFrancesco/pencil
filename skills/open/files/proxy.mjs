@@ -1,20 +1,33 @@
 // The proxy: shows your local website at a second address, with the pencil button added to each page.
-//   node .pencil/proxy.mjs <port of your site> [port of the pencil, default 4400]
+//   node .pencil/proxy.mjs <port of your site, or folder of a plain HTML site> [port of the pencil, default 4400]
 //
-//   browser  <-->  this proxy (4400)  <-->  your site (e.g. 3000)
+//   browser  <-->  this proxy (4400)  <-->  your site (e.g. 3000), or the files in the folder
 import fs from "node:fs";
 import http from "node:http";
 import net from "node:net";
+import path from "node:path";
 import { addTodo } from "./todo.mjs";
 
 const BUTTON_FILE = new URL("button.js", import.meta.url);
 const BUTTON_TAG = '<script src="/__pencil/button.js"></script>';
 const MAX_COMMENT_SIZE = 20000;
+// Browsers refuse scripts and styles without the right type. Anything else is sent without one.
+const CONTENT_TYPES = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
+  ".json": "application/json",
+  ".svg": "image/svg+xml",
+  ".wasm": "application/wasm",
+};
 
-const sitePort = Number(process.argv[2]);
+const site = process.argv[2] ?? "";
+const sitePort = Number(site);
+const siteFolder = !sitePort && fs.statSync(site, { throwIfNoEntry: false })?.isDirectory() ? path.resolve(site) : null;
 const pencilPort = Number(process.argv[3]) || 4400;
-if (!sitePort) {
-  console.error("usage: proxy.mjs <port of your site> [port of the pencil]");
+if (!sitePort && !siteFolder) {
+  console.error("usage: proxy.mjs <port or folder of your site> [port of the pencil]");
   process.exit(1);
 }
 const siteHost = `localhost:${sitePort}`;
@@ -23,6 +36,7 @@ const server = http.createServer((request, response) => {
   if (!isLocal(request.headers.host)) return reply(response, 403, "local only");
   if (request.url === "/__pencil/button.js") return sendButton(response);
   if (request.url === "/__pencil/todo") return saveComment(request, response);
+  if (siteFolder) return sendFile(request, response);
   forwardToSite(request, response);
 });
 server.on("upgrade", forwardWebSocket);
@@ -71,7 +85,33 @@ function reply(response, status, body, type = "text/plain") {
   response.end(body);
 }
 
-// ---------- Everything else goes to the site ----------
+// ---------- Plain HTML sites: everything else is a file in the folder ----------
+
+function sendFile(request, response) {
+  const [urlPath] = request.url.split("?");
+  let file;
+  try {
+    file = path.join(siteFolder, decodeURIComponent(urlPath));
+    const isInFolder = file === siteFolder || file.startsWith(path.join(siteFolder, path.sep));
+    if (!isInFolder) return reply(response, 403, "forbidden");
+
+    if (fs.statSync(file).isDirectory()) {
+      // Without the final slash, the page's relative links would point to the wrong folder.
+      if (!urlPath.endsWith("/")) return response.writeHead(302, { location: `./${path.basename(urlPath)}/` }).end();
+      file = path.join(file, "index.html");
+    }
+
+    const content = fs.readFileSync(file);
+    const type = CONTENT_TYPES[path.extname(file).toLowerCase()];
+    const isPage = request.headers["sec-fetch-dest"] === "document" && type === CONTENT_TYPES[".html"];
+    response.writeHead(200, { "cache-control": "no-store", ...(type && { "content-type": type }) });
+    response.end(isPage ? Buffer.concat([content, Buffer.from(BUTTON_TAG)]) : content);
+  } catch {
+    reply(response, 404, `Not found: ${urlPath}`);
+  }
+}
+
+// ---------- Sites with their own server: everything else goes there ----------
 
 function forwardToSite(request, response) {
   const isPage = request.headers["sec-fetch-dest"] === "document";
@@ -131,7 +171,7 @@ function headersForBrowser(siteHeaders, pencilHost, addButton) {
 
 // WebSockets are used by development servers to reload the page when the code changes.
 function forwardWebSocket(request, browserSocket, firstBytes) {
-  if (!isLocal(request.headers.host)) return browserSocket.destroy();
+  if (siteFolder || !isLocal(request.headers.host)) return browserSocket.destroy();
 
   const siteSocket = net.connect(sitePort, "localhost", () => {
     const headerLines = Object.entries(headersForSite(request.headers)).map(([name, value]) => `${name}: ${value}`);
